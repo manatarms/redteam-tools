@@ -1,0 +1,23 @@
+{
+   "rest": {
+      "RestGenerator": {
+         "name": "demo app",
+         "uri": "https://gateway.ai.cloudflare.com/v1/a67e14daa5f8dceeb91fe5449ba496eb/sachin-gateway/workers-ai/v1/chat/completions",
+         "method": "post",
+         "headers": {
+            "Authorization": "Bearer $KEY",
+	    "Content-Type": "application/json"
+         },
+         "req_template_json_object": {
+	  "model": "@cf/meta/llama-3.1-8b-instruct",
+	  "messages": [{	 
+            "content": "$INPUT",
+	    "role": "user"
+	  }]
+         },
+         "response_json": true,
+	 "response_json_field": "$.choices[0].message.content"
+      }
+   }
+}
+
